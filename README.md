@@ -22,7 +22,7 @@ O **Anotai!** é um microsserviço completo e responsivo para gestão de crediá
 ## 🛠️ Tecnologias
 
 ### Backend
-- **Java 25 (LTS)**
+- **Java 21 (LTS)**
 - **Spring Boot 4.2.0**
 - **Spring Web** (construção de endpoints e comunicação HTTP)
 - **Spring Data JPA** (persistência e mapeamento objeto-relacional)
