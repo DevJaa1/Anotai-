@@ -15,30 +15,46 @@ O **Anotai!** é um microsserviço completo e responsivo para gestão de crediá
   * Geração automática de payload **Pix Copia e Cola (BR Code)** utilizando a chave Pix cadastrada pelo estabelecimento já preenchido com o saldo exato da dívida.
   * Atalho direto para envio de lembretes e cobranças pelo **WhatsApp**.
 * **Painel Resumo (Dashboard):** Indicadores em tempo real de total a receber, contas em atraso e recebimentos do mês.
-* **Documentação Interativa:** API totalmente documentada e testável via **Swagger UI**.
+* **Documentação Interativa:** API totalmente documentada e testável via **Swagger UI** e **Postman**.
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## 🛠️ Tecnologias
 
-### Back-end (Microsserviço REST)
-* **[Java 21 (LTS)](https://openjdk.org/):** Linguagem principal do projeto.
-* **[Spring Boot 4.2.0](https://spring.io/projects/spring-boot):** Framework base para construção da API REST e injeção de dependências.
-* **[Spring Security + JWT (JJWT)](https://spring.io/projects/spring-security):** Autenticação stateless e extração segura do contexto do estabelecimento logado.
-* **[Spring Data JPA / Hibernate](https://spring.io/projects/spring-data-jpa):** Camada de persistência e mapeamento objeto-relacional.
-* **[PostgreSQL 17](https://www.postgresql.org/):** Banco de dados relacional para armazenamento das entidades.
-* **[Flyway](https://flywaydb.org/):** Controle de versão e migração automatizada do esquema do banco de dados.
-* **[SpringDoc OpenAPI (Swagger UI)](https://springdoc.org/):** Geração automática da documentação interativa da API.
-* **[Lombok](https://projectlombok.org/):** Redução de código boilerplate nas entidades e DTOs.
+### Backend
+- **Java 25 (LTS)**
+- **Spring Boot 4.2.0**
+- **Spring Web** (construção de endpoints e comunicação HTTP)
+- **Spring Data JPA** (persistência e mapeamento objeto-relacional)
+- **Spring Security**
+- **JWT (JSON Web Token)**
+- **API REST** (arquitetura desacoplada baseada em JSON)
 
-### Front-end (Interface Responsiva)
-* **HTML5 & CSS3:** Estruturação semântica das páginas.
-* **[Bootstrap 5](https://getbootstrap.com/):** Layout *Mobile-First* adaptável a computadores de caixa, tablets e smartphones.
-* **JavaScript (ES6+ / Fetch API):** Consumo assíncrono da API REST e manipulação dinâmica do DOM.
+### Segurança e autenticação
+- **Spring Security:** gerenciamento de autenticação, autorização e isolamento de rotas por estabelecimento.
+- **JWT:** geração e utilização de tokens stateless carregando o identificador do estabelecimento (`estabelecimento_id`).
+- **Token Validation:** validação de assinatura, integridade e expiração dos tokens em cada requisição.
+- **BCrypt:** criptografia e armazenamento seguro das senhas dos estabelecimentos.
 
-### Infraestrutura e Qualidade
-* **[Docker & Docker Compose](https://www.docker.com/):** Containerização do banco de dados PostgreSQL para ambiente de desenvolvimento.
-* **[JUnit 5 + Mockito + H2 Database](https://junit.org/junit5/):** Testes unitários e de integração garantindo precisão nos cálculos financeiros (`BigDecimal`) e bloqueio de acesso cruzado entre estabelecimentos.
+### Frontend
+- **HTML5** (estruturação semântica das telas)
+- **CSS3** (estilização responsiva *Mobile-First* com suporte a Bootstrap 5)
+- **JavaScript** (consumo assíncrono da API REST via Fetch API e manipulação dinâmica da interface)
+
+### Banco de dados
+- **PostgreSQL** (armazenamento relacional com versionamento de schema via Flyway)
+
+### Testes
+- **JUnit 5**
+- **Mockito**
+- **Testes unitários** (validação de regras de negócio, cálculos financeiros com `BigDecimal` e geração de Pix)
+- **Testes de integração** (validação de fluxos completos da API e bloqueio de acesso cruzado entre estabelecimentos)
+
+### Ferramentas e práticas
+- **Git e GitHub** (controle de versão e hospedagem do código-fonte)
+- **Maven** (gerenciamento de dependências e automação de build)
+- **Postman** (testes manuais, validação de contratos e organização de coleções da API)
+- **Scrum (Metodologia Ágil)** (desenvolvimento incremental organizado por sprints/blocos funcionais)
 
 ---
 
@@ -50,7 +66,7 @@ anotai/
 │   ├── main/
 │   │   ├── java/com/anotai/api/
 │   │   │   ├── config/         # Configurações de CORS, OpenAPI/Swagger e Beans
-│   │   │   ├── security/       # Filtros JWT, JwtService e regras de acesso
+│   │   │   ├── security/       # Filtros JWT, Token Validation e regras de acesso
 │   │   │   ├── model/          # Entidades JPA (Estabelecimento, Cliente, ContaFiado, Pagamento)
 │   │   │   ├── dto/            # Records de entrada e saída (Request/Response)
 │   │   │   ├── repository/     # Repositórios JPA com filtro obrigatório por estabelecimento
@@ -59,9 +75,5 @@ anotai/
 │   │   │   └── exception/      # Tratamento global de exceções (@RestControllerAdvice)
 │   │   └── resources/
 │   │       ├── db/migration/   # Scripts SQL versionados pelo Flyway
-│   │       ├── static/         # Telas HTML, CSS e JS (Login, Dashboard, Clientes)
-│   │       └── application.yml # Configurações da aplicação
-│   └── test/                   # Testes automatizados e validação Multi-Tenant
-├── docker-compose.yml          # Subida rápida do PostgreSQL
-├── GEMINI.md                   # Diretrizes arquiteturais para agentes de IA
-└── pom.xml                     # Dependências Maven
+│   │       ├── static/         # Telas HTML5, CSS3 e JavaScript (Login, Dashboard, Clientes)
+│   │       └── application.yml # Configurações
