@@ -1,4 +1,4 @@
-package com.anotai.anotai.exception;
+package com.anotai.anotai.model;
 
 public enum StatusConta {
 
