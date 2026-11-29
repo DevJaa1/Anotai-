@@ -1,8 +1,56 @@
 package com.anotai.anotai.model;
 
-import jakarta.persistence.Entity;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
-@Entity 
+import org.hibernate.annotations.CreationTimestamp;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@Builder
+@NoArgsConstructor
+@Getter
+@Table(name = "Clientes")
+@Setter
+@AllArgsConstructor
 public class Cliente {
 
+    @Column(name = "cliente_id")
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private String id;
+
+    @Column(name = "telefone_cliente", nullable = false, length = 20)
+    private String telefoneCliente;
+
+    @Column(name = "cpf_cliente", nullable = false, length = 14)
+    private String cpfCliente;
+
+    @Column(name = "nome_cliente", nullable = false, length = 150)
+    private String nomeCliente;
+
+    @JoinColumn(name = "estabelecimento_id", nullable = false)
+    private Estabelecimento estabelecimento;
+
+    @Column (name = "limite_credito")
+    private BigDecimal limiteCredito;
+
+    @Builder.Default
+    @Column (nullable = false)
+    private Boolean ativo = true;
+
+    @CreationTimestamp 
+    private LocalDateTime criadoEm;
 }

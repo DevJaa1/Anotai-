@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: fiado-db
+    environment:
+      POSTGRES_DB: fiado_db
+      POSTGRES_USER: fiado_user
+      POSTGRES_PASSWORD: fiado_password
+    ports:
+      - "5432:5432"
+
+  adminer:
+    image: adminer
+    container_name: fiado-adminer
+    restart: always
+    ports:
+      - "8082:8080"
+    depends_on:
+      - postgres
