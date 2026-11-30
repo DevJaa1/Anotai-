@@ -26,7 +26,7 @@ import lombok.Setter;
 @Builder 
 @AllArgsConstructor 
 @NoArgsConstructor 
-@Table (name = "pagamentos") 
+@Table (name = "pagamento") 
 @Getter 
 @Setter 
 
@@ -34,9 +34,9 @@ public class Pagamento {
 
     @Id 
     @GeneratedValue (strategy = GenerationType.IDENTITY)
-    private Long idPagamento;
+    private Long id;
 
-    @Column (name = "valor_pagamento", nullable = false, precision = 10, scale = 2)
+    @Column (name = "valor_pago", nullable = false, precision = 10, scale = 2)
     private BigDecimal valorPagamento;
 
     @Column (name = "data_pagamento", nullable = false,updatable = false)
@@ -44,11 +44,11 @@ public class Pagamento {
     private LocalDateTime dataPagamento;
 
     @ManyToOne (fetch = FetchType.LAZY,optional = false)
-    @JoinColumn (name = "estabelecimento_id")
+    @JoinColumn (name = "estabelecimento_id",nullable = false)
     private Estabelecimento estabelecimento;
 
     @ManyToOne (fetch = FetchType.LAZY,optional = false)
-    @JoinColumn (name = "conta_fiado_id")
+    @JoinColumn (name = "conta_fiado_id", nullable = false)
     private ContaFiado contaFiado;
 
     @Enumerated (EnumType.STRING)

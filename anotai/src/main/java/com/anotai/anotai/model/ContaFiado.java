@@ -35,7 +35,7 @@ public class ContaFiado {
     @Id 
     @GeneratedValue (strategy = GenerationType.IDENTITY)
     @Column (name = "id")
-    private Long contafiadoId;
+    private Long Id;
 
     @JoinColumn (name = "estabelecimento_id", nullable = false)
     @ManyToOne (fetch = FetchType.LAZY, optional = false)
@@ -45,7 +45,7 @@ public class ContaFiado {
     @ManyToOne (fetch = FetchType.LAZY, optional = false)
     private Cliente cliente;
 
-    @Column (length = 255)
+    @Column (length = 255, nullable = false)
     private String descricao;
 
     @Column (name = "valor_original", nullable = false, precision = 10, scale = 2)
@@ -57,10 +57,9 @@ public class ContaFiado {
     @Column (name = "data_compra", nullable = false)
     private LocalDate dataCompraFiado;
 
-    @Column (name = "data_vencimento")
+    @Column (name = "data_prevista_pagamento", nullable = false)
     private LocalDate dataVencimentoPagamento;
-    
-    @CreationTimestamp
+        
     @Column (updatable = false, name = "criado_em", nullable = false) 
     private LocalDateTime criadoEm;
 

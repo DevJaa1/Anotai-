@@ -29,12 +29,12 @@ import lombok.Setter;
 @AllArgsConstructor
 public class Cliente {
 
-    @Column(name = "cliente_id")
+    @Column(name = "id")
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "telefone_cliente", nullable = false, length = 20)
+    @Column(name = "telefone_cliente", nullable = false, length = 30)
     private String telefoneCliente;
 
     @Column(name = "cpf_cliente", length = 14)
@@ -44,10 +44,10 @@ public class Cliente {
     private String nomeCliente;
 
     @JoinColumn(name = "estabelecimento_id", nullable = false)
-    @ManyToOne (fetch = FetchType.LAZY)
+    @ManyToOne (fetch = FetchType.LAZY, optional = false)
     private Estabelecimento estabelecimento;
 
-    @Column (name = "limite_credito")
+    @Column (name = "limite_credito",precision = 10, scale = 2)
     private BigDecimal limiteCredito;
 
     @Builder.Default
@@ -55,5 +55,6 @@ public class Cliente {
     private Boolean ativo = true;
 
     @CreationTimestamp 
+    @Column (name = "criado_em", nullable = false, updatable = false)
     private LocalDateTime criadoEm;
 }

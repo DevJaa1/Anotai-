@@ -32,10 +32,10 @@ public class Estabelecimento {
     @Column(unique = true, length = 18)
     private String cnpj;
     
-    @Column (name = "nome_estabelecimento",nullable = false, length = 150)
+    @Column (name = "nome_fantasia",nullable = false, length = 150)
     private String nomeEstabelecimento;
 
-    @Column (name="email_estabelecimento",nullable = false, length = 150, unique = true)
+    @Column (name="email_login",nullable = false, length = 150, unique = true)
     private String emailEstabelecimento;
 
     @Column (name = "senha_hash", nullable = false)
