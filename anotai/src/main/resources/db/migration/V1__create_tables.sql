@@ -16,7 +16,7 @@ CREATE TABLE cliente (
     criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     cpf_cliente VARCHAR(14),
     limite_credito NUMERIC(10, 2),
-    ativo BOOLEAN NOT NULL DEFAULT TRUE,
+    ativo BOOLEAN NOT NULL DEFAULT TRUE
 );
 
 CREATE TABLE conta_fiado (

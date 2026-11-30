@@ -4,8 +4,6 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-import org.hibernate.annotations.CreationTimestamp;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -23,50 +21,46 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Entity 
-@Builder 
-@AllArgsConstructor 
-@NoArgsConstructor 
-@Getter 
-@Setter 
-@Table (name = "conta_fiado")
+@Entity
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
+@Table(name = "conta_fiado")
 public class ContaFiado {
 
-    @Id 
-    @GeneratedValue (strategy = GenerationType.IDENTITY)
-    @Column (name = "id")
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
     private Long Id;
 
-    @JoinColumn (name = "estabelecimento_id", nullable = false)
-    @ManyToOne (fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "estabelecimento_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private Estabelecimento estabelecimento;
 
-    @JoinColumn (name = "cliente_id", nullable = false)
-    @ManyToOne (fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "cliente_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private Cliente cliente;
 
-    @Column (length = 255, nullable = false)
+    @Column(length = 255, nullable = false)
     private String descricao;
 
-    @Column (name = "valor_original", nullable = false, precision = 10, scale = 2)
+    @Column(name = "valor_original", nullable = false, precision = 10, scale = 2)
     private BigDecimal valorOriginal;
 
-    @Column (name="saldo_devedor", nullable = false, precision = 10, scale = 2)
+    @Column(name = "saldo_devedor", nullable = false, precision = 10, scale = 2)
     private BigDecimal saldoDevedor;
 
-    @Column (name = "data_compra", nullable = false)
+    @Column(name = "data_compra", nullable = false)
     private LocalDate dataCompraFiado;
 
-    @Column (name = "data_prevista_pagamento", nullable = false)
+    @Column(name = "data_prevista_pagamento", nullable = false)
     private LocalDate dataVencimentoPagamento;
-        
-    @Column (updatable = false, name = "criado_em", nullable = false) 
-    private LocalDateTime criadoEm;
 
     @Builder.Default
-    @Enumerated (EnumType.STRING)
-    @Column (name = "status",nullable = false, length = 20)
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false, length = 20)
     private StatusConta statusDivida = StatusConta.ABERTO;
-
 
 }
