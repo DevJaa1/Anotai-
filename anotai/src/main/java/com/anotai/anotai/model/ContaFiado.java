@@ -51,10 +51,10 @@ public class ContaFiado {
     @Column (name = "valor_original", nullable = false, precision = 10, scale = 2)
     private BigDecimal valorOriginal;
 
-    @Column (name="valor_restante", nullable = false, precision = 10, scale = 2)
-    private BigDecimal valorRestante;
+    @Column (name="saldo_devedor", nullable = false, precision = 10, scale = 2)
+    private BigDecimal saldoDevedor;
 
-    @Column (name = "data_fiado", nullable = false)
+    @Column (name = "data_compra", nullable = false)
     private LocalDate dataCompraFiado;
 
     @Column (name = "data_vencimento")
@@ -66,7 +66,7 @@ public class ContaFiado {
 
     @Builder.Default
     @Enumerated (EnumType.STRING)
-    @Column (name = "status_divida",nullable = false, length = 20)
+    @Column (name = "status",nullable = false, length = 20)
     private StatusConta statusDivida = StatusConta.ABERTO;
 
 
