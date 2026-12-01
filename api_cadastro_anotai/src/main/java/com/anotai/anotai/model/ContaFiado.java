@@ -2,7 +2,6 @@ package com.anotai.anotai.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -33,7 +32,7 @@ public class ContaFiado {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
-    private Long Id;
+    private Long id;
 
     @JoinColumn(name = "estabelecimento_id", nullable = false)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

@@ -17,39 +17,35 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table (name = "estabelecimento")
+@Table(name = "estabelecimento")
 @Getter
-@Setter 
-@Builder 
-@NoArgsConstructor 
-@AllArgsConstructor 
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class Estabelecimento {
 
-    @Id 
-    @GeneratedValue (strategy = GenerationType.IDENTITY)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(unique = true, length = 18)
     private String cnpj;
-    
-    @Column (name = "nome_fantasia",nullable = false, length = 150)
+
+    @Column(name = "nome_fantasia", nullable = false, length = 150)
     private String nomeEstabelecimento;
 
-    @Column (name="email_login",nullable = false, length = 150, unique = true)
+    @Column(name = "email_login", nullable = false, length = 150, unique = true)
     private String emailEstabelecimento;
 
-    @Column (name = "senha_hash", nullable = false)
+    @Column(name = "senha_hash", nullable = false)
     private String senhaHash;
-    
-    @Column (name = "chave_pix", length = 150)
+
+    @Column(name = "chave_pix", length = 150)
     private String chavePix;
 
-    @CreationTimestamp 
-    @Column (name = "criado_em", nullable = false, updatable = false)
+    @CreationTimestamp
+    @Column(name = "criado_em", nullable = false, updatable = false)
     private LocalDateTime criadoEm;
-
-
-
-    
 
 }
