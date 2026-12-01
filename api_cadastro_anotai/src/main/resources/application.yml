@@ -1,8 +1,11 @@
+server:
+  port: 8081
+
 spring:
   application:
-    name: anotai-api
+    name: api-anotai-cadastro
   datasource:
-    url: jdbc:postgresql://localhost:5432/fiado_db
+    url: jdbc:postgresql://localhost:5433/anotai_cadastro_db
     username: fiado_user
     password: fiado_password
     driver-class-name: org.postgresql.Driver
@@ -10,10 +13,9 @@ spring:
     hibernate:
       ddl-auto: validate
     show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
   flyway:
     enabled: true
     locations: classpath:db/migration
-
-jwt:
-  secret: ChaveSecretaSuperSeguraParaOProjetoAnotai2026ComTamanhoMinimoDe256Bits
-  expiration: 86400000
