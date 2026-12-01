@@ -1,0 +1,28 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "AnotaiApplication",
+            "request": "launch",
+            "mainClass": "com.anotai.anotai.AnotaiApplication",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "FinanceiroApplication",
+            "request": "launch",
+            "mainClass": "com.anotai.financeiro.FinanceiroApplication",
+            "projectName": "financeiro"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-AnotaiApplication<anotai>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.anotai.anotai.AnotaiApplication",
+            "projectName": "anotai",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

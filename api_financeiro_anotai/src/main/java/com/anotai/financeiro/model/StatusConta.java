@@ -1,4 +1,4 @@
-package com.anotai.anotai.model;
+package com.anotai.financeiro.model;
 
 public enum StatusConta {
 

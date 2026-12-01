@@ -1,4 +1,4 @@
-package com.anotai.anotai.model;
+package com.anotai.financeiro.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -43,13 +43,11 @@ public class Pagamento {
     @CreationTimestamp 
     private LocalDateTime dataPagamento;
 
-    @ManyToOne (fetch = FetchType.LAZY,optional = false)
     @JoinColumn (name = "estabelecimento_id",nullable = false)
-    private Estabelecimento estabelecimento;
+    private Long estabelecimentoId;
 
-    @ManyToOne (fetch = FetchType.LAZY,optional = false)
     @JoinColumn (name = "conta_fiado_id", nullable = false)
-    private ContaFiado contaFiado;
+    private Long contaFiado;
 
     @Enumerated (EnumType.STRING)
     @Column (name = "forma_pagamento", nullable = false, length = 40)
