@@ -11,28 +11,27 @@ import org.springframework.data.repository.query.Param;
 import com.anotai.financeiro.model.ContaFiado;
 import com.anotai.financeiro.model.StatusConta;
 
-public interface ContaFiadoRepository extends JpaRepository<ContaFiado, Long>{
+public interface ContaFiadoRepository extends JpaRepository<ContaFiado, Long> {
 
-    //Listar todas as contas do estabelecimento
-    List<ContaFiado> findByEstabelecimentoId(Long id);
-    //Listar extrato de contas de um cliente dentro de um estabelecimento
-    List<ContaFiado> findByClienteIdAndEstabelecimentoId(Long clienteId, Long estabelecimentoId );
-    //Buscar uma conta especifica 
+    List<ContaFiado> findByEstabelecimentoId(Long estabelecimentoId);
+
+    List<ContaFiado> findByClienteIdAndEstabelecimentoId(Long clienteId, Long estabelecimentoId);
+
     Optional<ContaFiado> findByIdAndEstabelecimentoId(Long id, Long estabelecimentoId);
-    //filtrar contas por status 
-    List<ContaFiado> findByEstabelecimentoIdAndStatus(Long estabelecimentoId, StatusConta status);
 
+    // Atributo na entidade chama-se 'statusDivida'
+    List<ContaFiado> findByEstabelecimentoIdAndStatusDivida(Long estabelecimentoId, StatusConta statusDivida);
+
+    // Soma diretamente o campo 'saldoDevedor' filtrando 'statusDivida <> StatusConta.PAGO'
     @Query("""
-           SELECT COALESCE(SUM(c.valorTotal - c.valorPago), 0)
+           SELECT COALESCE(SUM(c.saldoDevedor), 0)
            FROM ContaFiado c
            WHERE c.clienteId = :clienteId
              AND c.estabelecimentoId = :estabelecimentoId
-             AND c.status <> com.anotai.financeiro.model.StatusConta.PAGA
+             AND c.statusDivida <> com.anotai.financeiro.model.StatusConta.PAGO
            """)
     BigDecimal somarSaldoDevedorPorCliente(
             @Param("clienteId") Long clienteId,
             @Param("estabelecimentoId") Long estabelecimentoId
     );
-
-
 }
