@@ -1,12 +1,11 @@
 package com.anotai.anotai.repository;
 
-import com.anotai.anotai.model.Estabelecimento;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
-
 import java.util.Optional;
 
-@Repository
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.anotai.anotai.model.Estabelecimento;
+
 public interface EstabelecimentoRepository extends JpaRepository<Estabelecimento, Long> {
 
     Optional<Estabelecimento> findByEmailEstabelecimento(String emailEstabelecimento);
