@@ -51,4 +51,6 @@ public class Pagamento {
     @Column(name = "forma_pagamento", nullable = false, length = 40)
     private FormaDePagamento formaDePagamento;
 
+    private String descricao;
+
 }
